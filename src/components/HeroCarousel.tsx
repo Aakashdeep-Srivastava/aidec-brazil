@@ -4,10 +4,8 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const images = [
-  "/hero/hero-elephant.webp",
   "/hero/hero-doctor-tablet.webp",
   "/hero/hero-doctor-phone.webp",
-  "/hero/hero-clinical.webp",
 ];
 
 const INTERVAL = 5000;
