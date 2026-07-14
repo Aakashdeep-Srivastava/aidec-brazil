@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { locales, isLocale } from "@/i18n/config";
 
-const jakarta = Plus_Jakarta_Sans({
+const poppins = Poppins({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
@@ -30,7 +30,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#12302B",
+  themeColor: "#0D1B2A",
 };
 
 export async function generateMetadata({
@@ -60,12 +60,20 @@ export default async function RootLayout({
   return (
     <html
       lang={locale === "pt" ? "pt-BR" : "en"}
-      className={`${jakarta.variable} h-full antialiased`}
+      className={`${poppins.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-[10px] focus:bg-white focus:px-4 focus:py-2.5 focus:text-[14px] focus:font-semibold focus:text-navy focus:shadow-[var(--shadow-lg)]"
+        >
+          {locale === "pt" ? "Pular para o conteúdo" : "Skip to content"}
+        </a>
         <div className="grain-overlay" aria-hidden="true" />
         <Navbar locale={locale} />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
         <Footer locale={locale} />
       </body>
     </html>

@@ -3,24 +3,26 @@
 :root {
   /* brand */
   --white: #ffffff;
-  --navy: #12302b;
-  --navy-soft: #1d4a41;
-  --periwinkle: #cde7dc;
-  --periwinkle-light: #eaf6f0;
-  --accent: #138a63;
-  --accent-hover: #0f6f4f;
+  --navy: #0d1b2a;
+  --navy-soft: #1f2937;
+  --periwinkle: #cfe0ff;
+  --periwinkle-light: #eef3ff;
+  --accent: #1565ff;
+  --accent-hover: #0f4fd1;
+  --gold: #ffb703;
+  --gold-hover: #e6a400;
 
   /* neutrals */
-  --surface: #f4f9f6;
-  --line: #dceae3;
-  --text: #29352f;
-  --muted: #5c716a;
+  --surface: #f5f7fa;
+  --line: #e5e7eb;
+  --text: #1f2937;
+  --muted: #687280;
 
   /* functional */
-  --success: #2f9e63;
-  --success-bg: #e2f4e9;
-  --warning: #b3801f;
-  --warning-bg: #fbf3e2;
+  --success: #166534;
+  --success-bg: #dcfce7;
+  --warning: #8a5a0d;
+  --warning-bg: #fef3e2;
 
   /* type */
   --font: var(--font-inter), -apple-system, "Segoe UI", sans-serif;
@@ -49,6 +51,8 @@
   --color-periwinkle-light: var(--periwinkle-light);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
   --color-surface: var(--surface);
   --color-line: var(--line);
   --color-text: var(--text);
@@ -74,10 +78,17 @@ body {
   font-family: var(--font);
 }
 
-h1,
-h2,
-h3 {
-  color: var(--navy);
+@layer base {
+  h1,
+  h2,
+  h3 {
+    color: var(--navy);
+  }
+}
+
+a,
+button {
+  touch-action: manipulation;
 }
 
 a:focus-visible,

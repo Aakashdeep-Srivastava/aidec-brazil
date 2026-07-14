@@ -44,7 +44,7 @@ export default async function ComoFunciona({
                   )}
                 </div>
                 <div className="pb-2">
-                  <h3 className="text-[20px] font-bold">{s.title}</h3>
+                  <h2 className="text-[20px] font-bold">{s.title}</h2>
                   <p className="mt-2 text-[16px] leading-relaxed text-text">
                     {s.body}
                   </p>

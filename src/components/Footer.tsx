@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { Container } from "./ui/Container";
+import { Newsletter } from "./ui/Newsletter";
 import { footer } from "@/i18n/site";
 import type { Locale } from "@/i18n/config";
 
@@ -11,6 +12,9 @@ export function Footer({ locale }: { locale: Locale }) {
 
   return (
     <footer className="bg-navy text-white">
+      <Container className="pt-16 md:pt-24">
+        <Newsletter locale={locale} />
+      </Container>
       <Container className="py-16 md:py-24">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
@@ -45,7 +49,7 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h3 className="text-[13px] font-bold uppercase tracking-[1px] text-white/45">
+      <h3 className="text-[13px] font-bold uppercase tracking-[1px] text-white/55">
         {title}
       </h3>
       <ul className="mt-4 flex flex-col gap-3">

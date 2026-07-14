@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 
 const fieldClass =
-  "w-full rounded-[10px] border border-line bg-white px-4 py-3 text-[15px] text-navy placeholder:text-muted/70";
+  "w-full rounded-[10px] border border-line bg-white px-4 py-3 text-[16px] text-navy placeholder:text-muted/70";
 const labelClass = "block text-[14px] font-semibold text-navy mb-1.5";
 
 const copy = {
@@ -72,7 +72,13 @@ export function ContactForm({ locale }: { locale: Locale }) {
         <label className={labelClass} htmlFor="nome">
           {t.fields.nome}
         </label>
-        <input id="nome" name="nome" required className={fieldClass} />
+        <input
+          id="nome"
+          name="nome"
+          required
+          autoComplete="name"
+          className={fieldClass}
+        />
       </div>
 
       <div>
@@ -84,6 +90,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
           name="email"
           type="email"
           required
+          autoComplete="email"
           className={fieldClass}
         />
       </div>
@@ -92,7 +99,14 @@ export function ContactForm({ locale }: { locale: Locale }) {
         <label className={labelClass} htmlFor="telefone">
           {t.fields.telefone}
         </label>
-        <input id="telefone" name="telefone" required className={fieldClass} />
+        <input
+          id="telefone"
+          name="telefone"
+          type="tel"
+          required
+          autoComplete="tel"
+          className={fieldClass}
+        />
       </div>
 
       <div>
@@ -132,7 +146,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
 
       <button
         type="submit"
-        className="mt-2 inline-flex items-center justify-center rounded-[10px] bg-accent px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-accent-hover"
+        className="mt-2 inline-flex cursor-pointer items-center justify-center rounded-[10px] bg-accent px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-accent-hover"
       >
         {t.submit}
       </button>

@@ -67,13 +67,13 @@ export function HeroVisual({ locale }: { locale: "pt" | "en" }) {
       {/* Ambient glow */}
       <div
         className="pointer-events-none absolute -inset-10 rounded-full opacity-50 blur-[80px]"
-        style={{ background: "radial-gradient(circle, #2FBE8F 0%, transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, #4C8DFF 0%, transparent 70%)" }}
       />
 
       {/* Phone frame */}
       <div className="relative rotate-[-3deg] rounded-[2.25rem] bg-white/10 p-2 ring-1 ring-white/15 backdrop-blur-sm shadow-[0_40px_80px_-30px_rgba(15,17,35,0.6)]">
-        <div className="rounded-[1.85rem] bg-[#0d1f1b] p-1.5">
-          <div className="rounded-[1.6rem] bg-[#f4f9f6] overflow-hidden">
+        <div className="rounded-[1.85rem] bg-[#0d1526] p-1.5">
+          <div className="rounded-[1.6rem] bg-[#f5f7fa] overflow-hidden">
             {/* Chat header */}
             <div className="flex items-center gap-2.5 bg-navy px-4 py-3">
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-[13px] font-bold text-white">
@@ -88,7 +88,7 @@ export function HeroVisual({ locale }: { locale: "pt" | "en" }) {
             {/* Chat body */}
             <div className="flex min-h-[132px] flex-col justify-end space-y-2.5 px-3.5 py-4">
               <div
-                className={`ml-auto max-w-[78%] rounded-2xl rounded-tr-sm bg-accent px-3 py-2.5 shadow-[0_8px_16px_-10px_rgba(19,138,99,0.6)] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                className={`ml-auto max-w-[78%] rounded-2xl rounded-tr-sm bg-accent px-3 py-2.5 shadow-[0_8px_16px_-10px_rgba(21,101,255,0.6)] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
                   step >= 1 ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-3"
                 }`}
               >

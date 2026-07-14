@@ -65,16 +65,18 @@ export const homeContent = {
       ],
       footnote: "Indicadores de meta, validados durante o piloto.",
     },
-    security: {
-      title: "Dado de paciente exige mais do que promessa.",
+    features: {
+      eyebrow: "SEGURANÇA E CONFORMIDADE",
+      titleLead: "Dado de paciente exige",
+      titleAccent: "mais do que promessa.",
       body: "Segurança e conformidade não são um item da lista — são a base de tudo que construímos.",
-      cards: [
-        { title: "Criptografia", body: "em trânsito e em repouso" },
-        { title: "Registro de auditoria", body: "cada ação fica rastreada" },
-        { title: "Acesso por perfil", body: "cada pessoa vê só o que precisa" },
-        { title: "Credenciais protegidas", body: "guardadas em cofre, nunca expostas" },
-        { title: "Arquitetura alinhada à LGPD", body: "desenhada para a lei brasileira" },
-        { title: "Exclusão de dados", body: "os dados do paciente são apagados após a autorização, com comprovação" },
+      items: [
+        { icon: "lock", tint: "mint", title: "Criptografia", body: "em trânsito e em repouso" },
+        { icon: "clipboard", tint: "navy", title: "Registro de auditoria", body: "cada ação fica rastreada" },
+        { icon: "eye", tint: "amber", title: "Acesso por perfil", body: "cada pessoa vê só o que precisa" },
+        { icon: "key", tint: "success", title: "Credenciais protegidas", body: "guardadas em cofre, nunca expostas" },
+        { icon: "shield", tint: "mint", title: "Arquitetura alinhada à LGPD", body: "desenhada para a lei brasileira" },
+        { icon: "trash", tint: "navy", title: "Exclusão de dados", body: "os dados do paciente são apagados após a autorização, com comprovação" },
       ],
       cta: "Ver segurança e LGPD",
     },
@@ -92,6 +94,45 @@ export const homeContent = {
       title: "Vamos tirar a papelada do seu caminho?",
       body: "Agende uma demonstração e veja a autorização acontecendo em tempo real, com casos da sua própria especialidade.",
       cta: "Agendar demonstração",
+    },
+    faq: {
+      eyebrow: "PERGUNTAS FREQUENTES",
+      title: "Perguntas frequentes",
+      body: "Tudo o que você precisa saber sobre rodar a autorização de exames pelo WhatsApp.",
+      items: [
+        {
+          q: "O que é a AIDEC?",
+          a: "Uma plataforma que automatiza a autorização prévia de exames: o paciente envia o pedido pelo WhatsApp, nossa IA lê e organiza a solicitação e a envia ao convênio no padrão TISS.",
+        },
+        {
+          q: "O paciente precisa baixar algum aplicativo?",
+          a: "Não. Tudo acontece pelo WhatsApp, o canal que o paciente já usa todo dia — sem app novo, sem cadastro complicado.",
+        },
+        {
+          q: "Como a IA lê o pedido de exame?",
+          a: "Ela identifica o paciente, valida a elegibilidade no convênio e extrai cada exame solicitado, já associando o código TUSS correspondente.",
+        },
+        {
+          q: "E se a IA tiver dúvida sobre a leitura?",
+          a: "O caso é encaminhado para revisão humana antes de qualquer envio. A IA trabalha para a clínica — ela nunca decide sozinha no lugar do médico.",
+        },
+        {
+          q: "A autorização é garantida?",
+          a: "Não — nenhum sistema garante a aprovação pelo convênio, a decisão é sempre da operadora. O que garantimos é que o pedido chegue correto, completo e no prazo.",
+        },
+        {
+          q: "A AIDEC é compatível com a LGPD?",
+          a: "Sim. A arquitetura foi desenhada em torno da LGPD, e os dados do paciente são excluídos assim que a autorização é concluída, com a própria exclusão registrada em auditoria.",
+        },
+        {
+          q: "Quanto tempo leva para processar um pedido?",
+          a: "A meta validada durante o piloto é de cerca de 2 minutos por pedido, no lugar dos 15 minutos de um processo manual.",
+        },
+        {
+          q: "Com quais convênios a AIDEC já funciona?",
+          a: "A plataforma está em piloto com um grupo de médicos credenciados ao [IPASGO], em Goiás, construída a partir da rotina real de quem enfrenta o portal do convênio todos os dias.",
+        },
+      ],
     },
   },
   en: {
@@ -158,16 +199,18 @@ export const homeContent = {
       ],
       footnote: "Target indicators, validated during the pilot program.",
     },
-    security: {
-      title: "Patient data deserves more than a promise.",
+    features: {
+      eyebrow: "SECURITY & COMPLIANCE",
+      titleLead: "Patient data deserves",
+      titleAccent: "more than a promise.",
       body: "Security and compliance aren't a checklist item here — they're the foundation everything else is built on.",
-      cards: [
-        { title: "Encryption", body: "in transit and at rest" },
-        { title: "Audit logging", body: "every action is tracked" },
-        { title: "Role-based access", body: "each person sees only what they need" },
-        { title: "Protected credentials", body: "stored in a vault, never exposed" },
-        { title: "LGPD-aligned architecture", body: "designed for Brazilian data protection law" },
-        { title: "Data deletion", body: "patient data is erased after authorization, with proof of deletion" },
+      items: [
+        { icon: "lock", tint: "mint", title: "Encryption", body: "in transit and at rest" },
+        { icon: "clipboard", tint: "navy", title: "Audit logging", body: "every action is tracked" },
+        { icon: "eye", tint: "amber", title: "Role-based access", body: "each person sees only what they need" },
+        { icon: "key", tint: "success", title: "Protected credentials", body: "stored in a vault, never exposed" },
+        { icon: "shield", tint: "mint", title: "LGPD-aligned architecture", body: "designed for Brazilian data protection law" },
+        { icon: "trash", tint: "navy", title: "Data deletion", body: "patient data is erased after authorization, with proof of deletion" },
       ],
       cta: "See security & LGPD",
     },
@@ -185,6 +228,45 @@ export const homeContent = {
       title: "Ready to clear the paperwork out of your way?",
       body: "Book a demo and watch an authorization happen in real time, with cases from your own specialty.",
       cta: "Book a demo",
+    },
+    faq: {
+      eyebrow: "FREQUENTLY ASKED QUESTIONS",
+      title: "Frequently asked questions",
+      body: "Everything you need to know about running exam authorization over WhatsApp.",
+      items: [
+        {
+          q: "What is AIDEC?",
+          a: "A platform that automates exam pre-authorization: the patient sends the request over WhatsApp, our AI reads and organizes it, and submits it to the health plan following the TISS standard.",
+        },
+        {
+          q: "Does the patient need to download an app?",
+          a: "No. Everything happens over WhatsApp, the channel the patient already uses every day — no new app, no complicated sign-up.",
+        },
+        {
+          q: "How does the AI read the exam request?",
+          a: "It identifies the patient, validates eligibility with the health plan, and extracts each requested exam, already matched to the corresponding TUSS billing code.",
+        },
+        {
+          q: "What if the AI isn't confident about the reading?",
+          a: "The case is routed to human review before anything is submitted. The AI works for the clinic — it never decides on the doctor's behalf.",
+        },
+        {
+          q: "Is the authorization guaranteed?",
+          a: "No — no system can guarantee a health plan will approve it, that decision always rests with the insurer. What we guarantee is that the request arrives correct, complete, and on time.",
+        },
+        {
+          q: "Is AIDEC LGPD compliant?",
+          a: "Yes. The architecture was designed around LGPD, and patient data is deleted as soon as authorization is complete, with the deletion itself logged for audit.",
+        },
+        {
+          q: "How long does it take to process a request?",
+          a: "The target validated during the pilot is around 2 minutes per request, down from 15 minutes for a manual process.",
+        },
+        {
+          q: "Which health plans does AIDEC already work with?",
+          a: "The platform is in pilot with a group of doctors credentialed with [IPASGO], in Goiás, Brazil, built around the real daily routine of people dealing with the insurer's portal.",
+        },
+      ],
     },
   },
 } as const satisfies Record<Locale, unknown>;

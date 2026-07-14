@@ -57,14 +57,14 @@ export function Navbar({ locale }: { locale: Locale }) {
             aria-label={t.openMenu}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-line"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-[10px] border border-line"
           >
             <span className="sr-only">Menu</span>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               {open ? (
-                <path d="M4 4L16 16M16 4L4 16" stroke="#12302B" strokeWidth="2" strokeLinecap="round" />
+                <path d="M4 4L16 16M16 4L4 16" stroke="#0D1B2A" strokeWidth="2" strokeLinecap="round" />
               ) : (
-                <path d="M2 5H18M2 10H18M2 15H18" stroke="#12302B" strokeWidth="2" strokeLinecap="round" />
+                <path d="M2 5H18M2 10H18M2 15H18" stroke="#0D1B2A" strokeWidth="2" strokeLinecap="round" />
               )}
             </svg>
           </button>

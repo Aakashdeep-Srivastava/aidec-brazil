@@ -12,7 +12,7 @@ export function PageHeader({
   return (
     <section
       style={{
-        background: "linear-gradient(135deg, #0F2B26 0%, #1D4A41 70%, #138A63 100%)",
+        background: "linear-gradient(135deg, #0D1B2A 0%, #14294A 60%, #1565FF 100%)",
       }}
     >
       <Container className="py-20 md:py-28 text-center flex flex-col items-center">

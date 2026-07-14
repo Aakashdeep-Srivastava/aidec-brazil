@@ -35,7 +35,7 @@ export function LanguageSwitcher({
           type="button"
           onClick={() => switchTo(l)}
           aria-current={locale === l}
-          className={`rounded-full px-2.5 py-1 transition-colors duration-300 ${
+          className={`cursor-pointer rounded-full px-3 py-2 transition-colors duration-300 ${
             locale === l ? "bg-navy text-white" : "text-muted hover:text-navy"
           }`}
         >

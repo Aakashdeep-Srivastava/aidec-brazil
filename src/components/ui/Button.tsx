@@ -8,7 +8,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-accent text-white shadow-[0_14px_30px_-14px_rgba(65,82,163,0.65)] hover:bg-accent-hover hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(65,82,163,0.75)]",
+    "bg-accent text-white shadow-[0_14px_30px_-14px_rgba(21,101,255,0.65)] hover:bg-accent-hover hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(21,101,255,0.75)]",
   secondary:
     "bg-white text-navy border border-line hover:border-accent hover:-translate-y-0.5 pl-7 pr-2.5",
   ghost:

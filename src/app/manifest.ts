@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Automatize a autorização prévia de exames pelo WhatsApp, no padrão TISS e em conformidade com a LGPD.",
     start_url: "/",
     display: "standalone",
-    background_color: "#12302B",
-    theme_color: "#12302B",
+    background_color: "#0D1B2A",
+    theme_color: "#0D1B2A",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
