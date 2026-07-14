@@ -3,126 +3,79 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-type Slide = { src: string; alt: string };
+const images = [
+  "/hero/hero-elephant.webp",
+  "/hero/hero-doctor-tablet.webp",
+  "/hero/hero-doctor-phone.webp",
+  "/hero/hero-clinical.webp",
+];
 
-const slides: Record<"pt" | "en", Slide[]> = {
-  pt: [
-    {
-      src: "/hero/hero-elephant.webp",
-      alt: "Elefante robótico azul e dourado da AIDEC sobre uma mesa de consultório, ao lado de prancheta e estetoscópio.",
-    },
-    {
-      src: "/hero/hero-doctor-tablet.webp",
-      alt: "Médica usando um tablet, com os ícones do fluxo de autorização — WhatsApp, documento, segurança, guia e confirmação — ao lado.",
-    },
-    {
-      src: "/hero/hero-doctor-phone.webp",
-      alt: "Médico usando o WhatsApp no celular, com os ícones do fluxo de autorização de exames flutuando ao lado.",
-    },
-    {
-      src: "/hero/hero-clinical.webp",
-      alt: "Mesa de consultório com prancheta e ícones do fluxo digital de autorização em um ambiente clínico claro.",
-    },
-  ],
-  en: [
-    {
-      src: "/hero/hero-elephant.webp",
-      alt: "AIDEC's blue and gold robotic elephant on a clinic desk, next to a clipboard and stethoscope.",
-    },
-    {
-      src: "/hero/hero-doctor-tablet.webp",
-      alt: "Doctor using a tablet, with the authorization-flow icons — WhatsApp, document, security, form, and approval — beside her.",
-    },
-    {
-      src: "/hero/hero-doctor-phone.webp",
-      alt: "Doctor using WhatsApp on a phone, with the exam-authorization flow icons floating beside him.",
-    },
-    {
-      src: "/hero/hero-clinical.webp",
-      alt: "A clinic desk with a clipboard and digital authorization-flow icons in a bright clinical setting.",
-    },
-  ],
-};
-
-const INTERVAL = 4500;
+const INTERVAL = 5000;
 
 export function HeroCarousel({ locale }: { locale: "pt" | "en" }) {
-  const items = slides[locale];
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const goTo = useCallback((i: number) => setIndex((i + items.length) % items.length), [items.length]);
+  const goTo = useCallback((i: number) => setIndex((i + images.length) % images.length), []);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || paused) return;
     timer.current = setInterval(() => {
-      setIndex((prev) => (prev + 1) % items.length);
+      setIndex((prev) => (prev + 1) % images.length);
     }, INTERVAL);
     return () => {
       if (timer.current) clearInterval(timer.current);
     };
-  }, [items.length, paused]);
+  }, [paused]);
 
-  const label = locale === "pt" ? "Galeria de imagens" : "Image gallery";
   const dotLabel = (i: number) =>
     locale === "pt" ? `Ir para a imagem ${i + 1}` : `Go to image ${i + 1}`;
 
   return (
-    <div
-      className="relative mx-auto w-full max-w-[560px]"
-      role="group"
-      aria-roledescription={locale === "pt" ? "carrossel" : "carousel"}
-      aria-label={label}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      {/* Ambient glow */}
-      <div
-        className="pointer-events-none absolute -inset-8 rounded-full opacity-40 blur-[90px]"
-        style={{ background: "radial-gradient(circle, #4C8DFF 0%, transparent 70%)" }}
-        aria-hidden="true"
-      />
+    <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+      {/* Slides */}
+      {images.map((src, i) => (
+        <Image
+          key={src}
+          src={src}
+          alt=""
+          fill
+          priority={i === 0}
+          sizes="100vw"
+          className={`object-cover object-[68%_center] transition-opacity duration-[1200ms] ease-[cubic-bezier(0.4,0,0.2,1)] ${
+            i === index ? "opacity-100 scale-100" : "opacity-0 scale-105"
+          }`}
+        />
+      ))}
 
-      {/* Framed viewport */}
-      <div className="relative rounded-[1.75rem] bg-white/10 p-1.5 ring-1 ring-white/15 backdrop-blur-sm shadow-[0_40px_80px_-30px_rgba(9,14,30,0.65)]">
-        <div className="relative aspect-[3/2] overflow-hidden rounded-[calc(1.75rem-0.375rem)] bg-navy">
-          {items.map((slide, i) => (
-            <Image
-              key={slide.src}
-              src={slide.src}
-              alt={i === index ? slide.alt : ""}
-              fill
-              priority={i === 0}
-              sizes="(max-width: 1024px) 90vw, 560px"
-              className={`object-cover transition-opacity duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                i === index ? "opacity-100" : "opacity-0"
-              }`}
-            />
-          ))}
-          {/* Bottom scrim for dot legibility */}
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/45 to-transparent"
-            aria-hidden="true"
-          />
-        </div>
-      </div>
+      {/* Scrim: dark on the left (behind text), image stays visible on the right */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(100deg, rgba(8,14,26,0.94) 0%, rgba(10,18,32,0.80) 38%, rgba(10,18,32,0.42) 68%, rgba(10,18,32,0.20) 100%)",
+        }}
+      />
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[rgba(8,14,26,0.55)] to-transparent" />
 
       {/* Dots */}
-      <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2">
-        {items.map((_, i) => (
+      <div className="pointer-events-auto absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 md:left-auto md:right-10 md:translate-x-0">
+        {images.map((_, i) => (
           <button
             key={i}
             type="button"
             onClick={() => goTo(i)}
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
             aria-label={dotLabel(i)}
             aria-current={i === index}
             className="flex h-6 w-6 cursor-pointer items-center justify-center"
           >
             <span
               className={`block rounded-full transition-all duration-300 ${
-                i === index ? "h-2 w-6 bg-white" : "h-2 w-2 bg-white/50 hover:bg-white/80"
+                i === index ? "h-2 w-7 bg-white" : "h-2 w-2 bg-white/50 hover:bg-white/80"
               }`}
             />
           </button>

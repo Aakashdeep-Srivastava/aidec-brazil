@@ -24,35 +24,20 @@ export default async function Home({
   return (
     <>
       {/* Hero */}
-      <section
-        className="relative overflow-hidden"
-        style={{
-          background:
-            "linear-gradient(135deg, #0D1B2A 0%, #14294A 60%, #1565FF 100%)",
-        }}
-      >
-        <div
-          className="pointer-events-none absolute -top-32 -left-24 h-[420px] w-[420px] rounded-full opacity-40 blur-[110px]"
-          style={{ background: "radial-gradient(circle, #4C8DFF 0%, transparent 70%)" }}
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -bottom-40 -right-20 h-[460px] w-[460px] rounded-full opacity-30 blur-[120px]"
-          style={{ background: "radial-gradient(circle, #CFE0FF 0%, transparent 70%)" }}
-          aria-hidden="true"
-        />
-        <Container className="relative pt-32 pb-20 md:pt-40 md:pb-28 grid gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+      <section className="relative isolate overflow-hidden bg-navy">
+        <HeroCarousel locale={locale} />
+        <Container className="relative z-10 flex min-h-[90dvh] flex-col justify-center pt-32 pb-24 md:pt-40 md:pb-28">
+          <div className="flex max-w-[640px] flex-col items-start text-left">
             <Reveal>
               <Eyebrow>{t.hero.eyebrow}</Eyebrow>
             </Reveal>
             <Reveal delay={80}>
-              <h1 className="max-w-[620px] text-[38px] md:text-[54px] font-extrabold leading-[1.04] tracking-[-1.5px] text-white">
+              <h1 className="max-w-[620px] text-[40px] md:text-[60px] font-extrabold leading-[1.03] tracking-[-1.5px] text-white drop-shadow-[0_2px_20px_rgba(8,14,26,0.5)]">
                 {t.hero.title}
               </h1>
             </Reveal>
             <Reveal delay={160}>
-              <p className="mt-6 max-w-[560px] text-[18px] leading-relaxed text-white/75">
+              <p className="mt-6 max-w-[520px] text-[18px] leading-relaxed text-white/80">
                 {t.hero.body}
               </p>
             </Reveal>
@@ -62,20 +47,16 @@ export default async function Home({
                 <Button
                   href={href("/como-funciona")}
                   variant="secondary"
-                  className="bg-white/5 border-white/25 text-white hover:border-white"
+                  className="border-white/30 bg-white/10 text-white backdrop-blur-sm hover:border-white"
                 >
                   {t.hero.ctaSecondary}
                 </Button>
               </div>
             </Reveal>
             <Reveal delay={320}>
-              <p className="mt-8 text-[13px] font-medium text-white/55">{t.hero.badges}</p>
+              <p className="mt-8 text-[13px] font-medium text-white/65">{t.hero.badges}</p>
             </Reveal>
           </div>
-
-          <Reveal delay={200}>
-            <HeroCarousel locale={locale} />
-          </Reveal>
         </Container>
       </section>
 
