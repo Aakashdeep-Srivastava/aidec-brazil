@@ -60,7 +60,7 @@ export function Navbar({ locale }: { locale: Locale }) {
   return (
     <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
       <div className="mx-auto max-w-6xl">
-        <div className="nav-pill flex h-16 items-center justify-between gap-4 rounded-full border border-white/40 bg-white/70 pl-6 pr-3 shadow-[0_10px_40px_-16px_rgba(13,27,42,0.35)] backdrop-blur-xl">
+        <div className="nav-pill flex h-[52px] items-center justify-between gap-4 rounded-full border border-white/40 bg-white/75 pl-5 pr-2 shadow-[0_8px_30px_-14px_rgba(13,27,42,0.3)] backdrop-blur-xl">
           <span className="nav-item">
             <Logo locale={locale} />
           </span>

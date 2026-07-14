@@ -31,7 +31,7 @@ export default async function ParaMedicos({
     <>
       <PageHeader title={t.header.title} subtitle={t.header.subtitle} />
 
-      <section className="py-24 md:py-28">
+      <section className="py-16 md:py-20">
         <Container>
           <div className="grid gap-10 md:grid-cols-2">
             <div>

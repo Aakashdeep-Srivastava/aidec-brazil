@@ -7,6 +7,8 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { IconTile } from "@/components/ui/IconTile";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
+import { ScrollHighlightText } from "@/components/ui/ScrollHighlightText";
+import { ScrollStepper } from "@/components/ui/ScrollStepper";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { homeContent } from "./home.content";
 import { isLocale } from "@/i18n/config";
@@ -26,18 +28,18 @@ export default async function Home({
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-navy">
         <HeroCarousel locale={locale} />
-        <Container className="relative z-10 flex min-h-[90dvh] flex-col justify-center pt-32 pb-24 md:pt-40 md:pb-28">
+        <Container className="relative z-10 flex min-h-[82dvh] flex-col justify-center pt-32 pb-24 md:pt-40 md:pb-28">
           <div className="flex max-w-[640px] flex-col items-start text-left">
             <Reveal>
               <Eyebrow>{t.hero.eyebrow}</Eyebrow>
             </Reveal>
             <Reveal delay={80}>
-              <h1 className="max-w-[620px] text-[40px] md:text-[60px] font-extrabold leading-[1.03] tracking-[-1.5px] text-white drop-shadow-[0_2px_20px_rgba(8,14,26,0.5)]">
+              <h1 className="max-w-[560px] text-[30px] md:text-[44px] font-extrabold leading-[1.08] tracking-[-1px] text-white drop-shadow-[0_2px_20px_rgba(8,14,26,0.5)]">
                 {t.hero.title}
               </h1>
             </Reveal>
             <Reveal delay={160}>
-              <p className="mt-6 max-w-[520px] text-[18px] leading-relaxed text-white/80">
+              <p className="mt-5 max-w-[480px] text-[15px] md:text-[16px] leading-relaxed text-white/80">
                 {t.hero.body}
               </p>
             </Reveal>
@@ -61,14 +63,17 @@ export default async function Home({
       </section>
 
       {/* Problem */}
-      <section className="py-24 md:py-28">
+      <section className="py-16 md:py-20">
         <Container>
           <Reveal>
             <div className="max-w-[680px]">
               <h2 className="text-[32px] md:text-[40px] font-extrabold leading-[1.15] tracking-[-0.5px]">
                 {t.problem.title}
               </h2>
-              <p className="mt-5 text-[17px] leading-relaxed text-text">{t.problem.body}</p>
+              <ScrollHighlightText
+                text={t.problem.body}
+                className="mt-5 text-[17px] md:text-[19px] leading-relaxed text-text"
+              />
             </div>
           </Reveal>
 
@@ -86,7 +91,7 @@ export default async function Home({
       </section>
 
       {/* Features (security & compliance, icon grid) */}
-      <section className="py-24 md:py-28 bg-surface">
+      <section className="py-16 md:py-20 bg-surface">
         <Container className="text-center flex flex-col items-center">
           <Reveal>
             <Eyebrow>{t.features.eyebrow}</Eyebrow>
@@ -103,13 +108,17 @@ export default async function Home({
             </p>
           </Reveal>
 
-          <div className="mt-14 grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid w-full auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {t.features.items.map((item, i) => (
-              <Reveal key={item.title} delay={i * 70}>
+              <Reveal key={item.title} delay={i * 70} className="h-full">
                 <Card className="h-full text-left">
-                  <IconTile icon={item.icon} tint={item.tint} />
-                  <h3 className="mt-4 text-[17px] font-bold">{item.title}</h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-muted">{item.body}</p>
+                  <div className="flex h-full items-start justify-between gap-4">
+                    <div>
+                      <h3 className="text-[17px] font-bold">{item.title}</h3>
+                      <p className="mt-2 text-[14px] leading-relaxed text-muted">{item.body}</p>
+                    </div>
+                    <IconTile icon={item.icon} tint={item.tint} />
+                  </div>
                 </Card>
               </Reveal>
             ))}
@@ -126,34 +135,22 @@ export default async function Home({
       </section>
 
       {/* How it works — numbered rail */}
-      <section className="py-24 md:py-28">
+      <section className="py-16 md:py-20">
         <Container>
           <Reveal>
             <div className="mx-auto max-w-[680px] text-center">
               <h2 className="text-[32px] md:text-[40px] font-extrabold leading-[1.15] tracking-[-0.5px]">
                 {t.how.title}
               </h2>
-              <p className="mt-5 text-[18px] leading-relaxed text-muted">{t.how.body}</p>
+              <ScrollHighlightText
+                text={t.how.body}
+                className="mt-5 text-[18px] md:text-[20px] leading-relaxed text-muted"
+              />
             </div>
           </Reveal>
 
-          <div className="mt-16 grid gap-10 md:grid-cols-4 md:gap-6">
-            {t.how.steps.map((s, i) => (
-              <Reveal key={s.n} delay={i * 90} className="relative">
-                {i < t.how.steps.length - 1 && (
-                  <span className="absolute left-6 top-6 hidden h-px w-full bg-line md:block" />
-                )}
-                <div className="relative flex flex-col items-start gap-4">
-                  <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-[15px] font-bold text-white shadow-[0_10px_20px_-10px_rgba(21,101,255,0.6)]">
-                    {s.n}
-                  </span>
-                  <div>
-                    <h3 className="text-[17px] font-bold">{s.title}</h3>
-                    <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{s.body}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+          <div className="mt-12">
+            <ScrollStepper steps={t.how.steps} />
           </div>
 
           <Reveal delay={200}>
@@ -165,7 +162,7 @@ export default async function Home({
       </section>
 
       {/* Numbers — dark stat band */}
-      <section className="relative overflow-hidden py-24 md:py-28 bg-navy">
+      <section className="relative overflow-hidden py-16 md:py-20 bg-navy">
         <div
           className="pointer-events-none absolute top-0 left-1/2 h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/3 rounded-full opacity-20 blur-[130px]"
           style={{ background: "radial-gradient(circle, #1565FF 0%, transparent 70%)" }}
@@ -190,7 +187,7 @@ export default async function Home({
             </p>
           </Reveal>
 
-          <div className="mt-14 grid w-full max-w-[720px] grid-cols-1 gap-8 sm:grid-cols-3">
+          <div className="mt-10 grid w-full max-w-[720px] grid-cols-1 gap-8 sm:grid-cols-3">
             {t.numbers.stats.slice(1).map((s, i) => (
               <Reveal key={s.label} delay={220 + i * 80}>
                 <div className="border-t border-white/10 pt-6">
@@ -206,7 +203,7 @@ export default async function Home({
       </section>
 
       {/* Testimonial placeholder */}
-      <section className="py-24 md:py-28">
+      <section className="py-16 md:py-20">
         <Container className="flex flex-col items-center">
           <Reveal>
             <Eyebrow>{locale === "pt" ? "DEPOIMENTOS" : "TESTIMONIALS"}</Eyebrow>
@@ -224,7 +221,7 @@ export default async function Home({
       </section>
 
       {/* FAQ */}
-      <section className="py-24 md:py-28 bg-surface">
+      <section className="py-16 md:py-20 bg-surface">
         <Container className="flex flex-col items-center">
           <Reveal>
             <Eyebrow>{t.faq.eyebrow}</Eyebrow>
@@ -247,7 +244,7 @@ export default async function Home({
       </section>
 
       {/* Ready to transform — CTA band */}
-      <section className="py-24 md:py-28">
+      <section className="py-16 md:py-20">
         <Container className="text-center flex flex-col items-center">
           <Reveal>
             <span className="relative h-10 w-10 overflow-hidden rounded-[10px] ring-1 ring-black/5">
@@ -275,14 +272,13 @@ export default async function Home({
         </Container>
       </section>
 
-      {/* Promise — italic quote band */}
-      <section className="py-20 md:py-24 bg-periwinkle-light">
+      {/* Promise — scroll-highlighted statement */}
+      <section className="py-16 md:py-24 bg-periwinkle-light">
         <Container>
-          <Reveal>
-            <p className="mx-auto max-w-[820px] text-center text-[22px] md:text-[28px] font-medium italic leading-[1.4] text-navy">
-              {t.conviction.body}
-            </p>
-          </Reveal>
+          <ScrollHighlightText
+            text={t.conviction.body}
+            className="mx-auto max-w-[860px] text-center text-[24px] md:text-[34px] font-bold leading-[1.35] tracking-[-0.5px] text-navy"
+          />
         </Container>
       </section>
     </>

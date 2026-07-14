@@ -29,7 +29,7 @@ export default async function Seguranca({
     <>
       <PageHeader title={t.header.title} subtitle={t.header.subtitle} />
 
-      <section className="py-24 md:py-28">
+      <section className="py-16 md:py-20">
         <Container>
           <h2 className="text-[32px] md:text-[40px] font-extrabold leading-[1.15] tracking-[-0.5px] max-w-[680px]">
             {t.commitmentsTitle}

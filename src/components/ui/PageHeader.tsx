@@ -15,7 +15,7 @@ export function PageHeader({
         background: "linear-gradient(135deg, #0D1B2A 0%, #14294A 60%, #1565FF 100%)",
       }}
     >
-      <Container className="pt-32 pb-20 md:pt-40 md:pb-28 text-center flex flex-col items-center">
+      <Container className="pt-28 pb-16 md:pt-36 md:pb-20 text-center flex flex-col items-center">
         {eyebrow && (
           <span className="block text-[12px] font-bold uppercase tracking-[1.5px] text-white/60 mb-4">
             {eyebrow}

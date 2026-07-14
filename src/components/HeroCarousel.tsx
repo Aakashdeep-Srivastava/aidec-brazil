@@ -44,21 +44,24 @@ export function HeroCarousel({ locale }: { locale: "pt" | "en" }) {
           fill
           priority={i === 0}
           sizes="100vw"
-          className={`object-cover object-[68%_center] transition-opacity duration-[1200ms] ease-[cubic-bezier(0.4,0,0.2,1)] ${
-            i === index ? "opacity-100 scale-100" : "opacity-0 scale-105"
+          className={`object-cover object-[center_22%] transition-opacity duration-[1400ms] ease-[cubic-bezier(0.4,0,0.2,1)] ${
+            i === index ? "opacity-100" : "opacity-0"
           }`}
         />
       ))}
 
-      {/* Scrim: dark on the left (behind text), image stays visible on the right */}
+      {/* Left scrim (behind text) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(100deg, rgba(8,14,26,0.94) 0%, rgba(10,18,32,0.80) 38%, rgba(10,18,32,0.42) 68%, rgba(10,18,32,0.20) 100%)",
+            "linear-gradient(100deg, rgba(8,14,26,0.92) 0%, rgba(9,16,30,0.74) 42%, rgba(9,16,30,0.44) 70%, rgba(9,16,30,0.30) 100%)",
         }}
       />
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[rgba(8,14,26,0.55)] to-transparent" />
+      {/* Top scrim so the floating nav sits on a dark band and the subject's head is subdued */}
+      <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[rgba(8,14,26,0.85)] to-transparent" />
+      {/* Bottom scrim */}
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[rgba(8,14,26,0.6)] to-transparent" />
 
       {/* Dots */}
       <div className="pointer-events-auto absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 md:left-auto md:right-10 md:translate-x-0">

@@ -28,7 +28,7 @@ export default async function Sobre({
     <>
       <PageHeader title={t.header.title} />
 
-      <section className="py-24 md:py-28">
+      <section className="py-16 md:py-20">
         <Container>
           <div className="mx-auto max-w-[680px] flex flex-col gap-6 text-[17px] leading-relaxed text-text">
             {t.paragraphs.map((p, i) => (

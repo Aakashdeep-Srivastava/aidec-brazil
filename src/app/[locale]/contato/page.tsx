@@ -29,7 +29,7 @@ export default async function Contato({
     <>
       <PageHeader title={t.header.title} subtitle={t.header.subtitle} />
 
-      <section className="py-24 md:py-28">
+      <section className="py-16 md:py-20">
         <Container>
           <div className="mx-auto max-w-[640px]">
             <ContactForm locale={locale} />

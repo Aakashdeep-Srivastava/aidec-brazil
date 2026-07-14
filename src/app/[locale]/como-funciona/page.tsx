@@ -30,7 +30,7 @@ export default async function ComoFunciona({
     <>
       <PageHeader title={t.header.title} subtitle={t.header.subtitle} />
 
-      <section className="py-24 md:py-28">
+      <section className="py-16 md:py-20">
         <Container>
           <div className="mx-auto max-w-[760px] flex flex-col gap-10">
             {t.stages.map((s, i) => (
