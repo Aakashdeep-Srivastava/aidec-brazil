@@ -35,11 +35,15 @@ export default async function ParaMedicos({
         <Container>
           <div className="grid gap-10 md:grid-cols-2">
             <div>
-              <h2 className="text-[26px] font-extrabold">{t.todayTitle}</h2>
+              <h2 className="text-[26px] md:text-[30px] font-extrabold leading-[1.2] tracking-[-0.3px]">
+                {t.todayTitle}
+              </h2>
               <p className="mt-4 text-[16px] leading-relaxed text-text">{t.todayBody}</p>
             </div>
             <div>
-              <h2 className="text-[26px] font-extrabold">{t.withTitle}</h2>
+              <h2 className="text-[26px] md:text-[30px] font-extrabold leading-[1.2] tracking-[-0.3px]">
+                {t.withTitle}
+              </h2>
               <p className="mt-4 text-[16px] leading-relaxed text-text">{t.withBody}</p>
             </div>
           </div>

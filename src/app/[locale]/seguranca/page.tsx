@@ -31,7 +31,7 @@ export default async function Seguranca({
 
       <section className="py-24 md:py-28">
         <Container>
-          <h2 className="text-[32px] md:text-[38px] font-extrabold leading-[1.15] max-w-[680px]">
+          <h2 className="text-[32px] md:text-[40px] font-extrabold leading-[1.15] tracking-[-0.5px] max-w-[680px]">
             {t.commitmentsTitle}
           </h2>
 

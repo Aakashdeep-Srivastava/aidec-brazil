@@ -7,7 +7,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { IconTile } from "@/components/ui/IconTile";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
-import { HeroVisual } from "@/components/HeroVisual";
+import { HeroCarousel } from "@/components/HeroCarousel";
 import { homeContent } from "./home.content";
 import { isLocale } from "@/i18n/config";
 
@@ -41,7 +41,7 @@ export default async function Home({
           style={{ background: "radial-gradient(circle, #CFE0FF 0%, transparent 70%)" }}
           aria-hidden="true"
         />
-        <Container className="relative py-20 md:py-28 grid gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        <Container className="relative pt-32 pb-20 md:pt-40 md:pb-28 grid gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
             <Reveal>
               <Eyebrow>{t.hero.eyebrow}</Eyebrow>
@@ -73,8 +73,8 @@ export default async function Home({
             </Reveal>
           </div>
 
-          <Reveal delay={200} className="hidden lg:block">
-            <HeroVisual locale={locale} />
+          <Reveal delay={200}>
+            <HeroCarousel locale={locale} />
           </Reveal>
         </Container>
       </section>

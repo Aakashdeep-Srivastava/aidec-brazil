@@ -33,13 +33,13 @@ export default async function ParaClinicas({
 
       <section className="py-24 md:py-28">
         <Container>
-          <h2 className="text-[32px] md:text-[38px] font-extrabold leading-[1.15] max-w-[680px]">
+          <h2 className="text-[32px] md:text-[40px] font-extrabold leading-[1.15] tracking-[-0.5px] max-w-[680px]">
             {t.panelTitle}
           </h2>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
             {t.panelFeatures.map((f) => (
-              <Card key={f.title}>
+              <Card key={f.title} className="h-full">
                 <h3 className="text-[18px] font-bold">{f.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted">
                   {f.body}
@@ -52,18 +52,19 @@ export default async function ParaClinicas({
 
       <section className="py-24 md:py-28 bg-surface">
         <Container>
-          <h2 className="text-[26px] font-extrabold">{t.benefitsTitle}</h2>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+          <h2 className="text-[26px] md:text-[30px] font-extrabold leading-[1.2] tracking-[-0.3px]">
+            {t.benefitsTitle}
+          </h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
             {t.clinicBenefits.map((b) => (
-              <li
-                key={b}
-                className="flex items-start gap-3 rounded-xl bg-white border border-line p-5"
-              >
-                <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-accent" />
-                <span className="text-[15px] leading-relaxed text-text">{b}</span>
-              </li>
+              <Card key={b} className="h-full">
+                <div className="flex items-start gap-3">
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" />
+                  <span className="text-[15px] leading-relaxed text-text">{b}</span>
+                </div>
+              </Card>
             ))}
-          </ul>
+          </div>
 
           <div className="mt-14 flex justify-center">
             <Button href={href("/contato")}>{t.cta}</Button>
