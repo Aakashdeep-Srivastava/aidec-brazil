@@ -11,9 +11,11 @@ function stripLocale(pathname: string) {
 
 export function LanguageSwitcher({
   locale,
+  light = false,
   className = "",
 }: {
   locale: Locale;
+  light?: boolean;
   className?: string;
 }) {
   const pathname = usePathname();
@@ -27,21 +29,30 @@ export function LanguageSwitcher({
 
   return (
     <div
-      className={`inline-flex items-center rounded-full border border-line bg-white p-0.5 text-[12px] font-semibold ${className}`}
+      className={`inline-flex items-center rounded-full border p-0.5 text-[12px] font-semibold transition-colors duration-300 ${
+        light ? "border-white/30 bg-white/10" : "border-line bg-white"
+      } ${className}`}
     >
-      {(["pt", "en"] as const).map((l) => (
-        <button
-          key={l}
-          type="button"
-          onClick={() => switchTo(l)}
-          aria-current={locale === l}
-          className={`cursor-pointer rounded-full px-3 py-2 transition-colors duration-300 ${
-            locale === l ? "bg-navy text-white" : "text-muted hover:text-navy"
-          }`}
-        >
-          {l.toUpperCase()}
-        </button>
-      ))}
+      {(["pt", "en"] as const).map((l) => {
+        const active = locale === l;
+        return (
+          <button
+            key={l}
+            type="button"
+            onClick={() => switchTo(l)}
+            aria-current={active}
+            className={`cursor-pointer rounded-full px-3 py-1.5 transition-colors duration-300 ${
+              active
+                ? "bg-white text-navy"
+                : light
+                  ? "text-white/70 hover:text-white"
+                  : "text-muted hover:text-navy"
+            }`}
+          >
+            {l.toUpperCase()}
+          </button>
+        );
+      })}
     </div>
   );
 }
