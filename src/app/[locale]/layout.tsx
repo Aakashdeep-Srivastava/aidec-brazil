@@ -4,7 +4,15 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
 import { locales, isLocale } from "@/i18n/config";
+import {
+  SITE_URL,
+  toLocale,
+  pageMetadata,
+  organizationSchema,
+  websiteSchema,
+} from "@/lib/seo";
 
 const poppins = Poppins({
   variable: "--font-inter",
@@ -39,9 +47,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const meta = isLocale(locale) ? metaByLocale[locale] : metaByLocale.pt;
+  const l = toLocale(locale);
+  const meta = metaByLocale[l];
   return {
-    ...meta,
+    metadataBase: new URL(SITE_URL),
+    ...pageMetadata({ locale: l, path: "/", title: meta.title, description: meta.description }),
     manifest: "/manifest.webmanifest",
     appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "AIDEC" },
   };
@@ -63,6 +73,7 @@ export default async function RootLayout({
       className={`${poppins.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <JsonLd data={[organizationSchema(locale), websiteSchema(locale)]} />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-[10px] focus:bg-white focus:px-4 focus:py-2.5 focus:text-[14px] focus:font-semibold focus:text-navy focus:shadow-[var(--shadow-lg)]"

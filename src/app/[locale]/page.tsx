@@ -10,8 +10,10 @@ import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { ScrollHighlightText } from "@/components/ui/ScrollHighlightText";
 import { ScrollStepper } from "@/components/ui/ScrollStepper";
 import { HeroCarousel } from "@/components/HeroCarousel";
+import { JsonLd } from "@/components/JsonLd";
 import { homeContent } from "./home.content";
 import { isLocale } from "@/i18n/config";
+import { faqSchema } from "@/lib/seo";
 
 export default async function Home({
   params,
@@ -25,6 +27,8 @@ export default async function Home({
 
   return (
     <>
+      <JsonLd data={faqSchema(t.faq.items)} />
+
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-navy">
         <HeroCarousel locale={locale} />

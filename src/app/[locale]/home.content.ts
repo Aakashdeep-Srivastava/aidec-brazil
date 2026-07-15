@@ -69,7 +69,7 @@ export const homeContent = {
       eyebrow: "SEGURANÇA E CONFORMIDADE",
       titleLead: "Dado de paciente exige",
       titleAccent: "mais do que promessa.",
-      body: "Segurança e conformidade não são um item da lista — são a base de tudo que construímos.",
+      body: "Cada decisão da plataforma começa pela proteção do dado do paciente. É por aí que a gente parte.",
       items: [
         { icon: "lock", tint: "mint", title: "Criptografia", body: "em trânsito e em repouso" },
         { icon: "clipboard", tint: "navy", title: "Registro de auditoria", body: "cada ação fica rastreada" },
@@ -203,7 +203,7 @@ export const homeContent = {
       eyebrow: "SECURITY & COMPLIANCE",
       titleLead: "Patient data deserves",
       titleAccent: "more than a promise.",
-      body: "Security and compliance aren't a checklist item here — they're the foundation everything else is built on.",
+      body: "Every decision in the platform starts by protecting the patient's data. That's where we begin.",
       items: [
         { icon: "lock", tint: "mint", title: "Encryption", body: "in transit and at rest" },
         { icon: "clipboard", tint: "navy", title: "Audit logging", body: "every action is tracked" },

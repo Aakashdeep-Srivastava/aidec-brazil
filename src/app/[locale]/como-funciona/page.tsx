@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { isLocale } from "@/i18n/config";
 import { content } from "./content";
+import { pageMetadata, toLocale } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -13,7 +14,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = isLocale(locale) ? content[locale] : content.pt;
-  return t.meta;
+  return pageMetadata({
+    locale: toLocale(locale),
+    path: "/como-funciona",
+    title: t.meta.title,
+    description: t.meta.description,
+  });
 }
 
 export default async function ComoFunciona({
