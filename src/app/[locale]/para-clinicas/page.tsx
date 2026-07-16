@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Panel } from "@/components/ui/panel";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { isLocale } from "@/i18n/config";
@@ -45,12 +45,12 @@ export default async function ParaClinicas({
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
             {t.panelFeatures.map((f) => (
-              <Card key={f.title} className="h-full">
+              <Panel key={f.title} className="h-full">
                 <h3 className="text-[18px] font-bold">{f.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted">
                   {f.body}
                 </p>
-              </Card>
+              </Panel>
             ))}
           </div>
         </Container>
@@ -63,12 +63,12 @@ export default async function ParaClinicas({
           </h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             {t.clinicBenefits.map((b) => (
-              <Card key={b} className="h-full">
+              <Panel key={b} className="h-full">
                 <div className="flex items-start gap-3">
                   <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" />
                   <span className="text-[15px] leading-relaxed text-text">{b}</span>
                 </div>
-              </Card>
+              </Panel>
             ))}
           </div>
 

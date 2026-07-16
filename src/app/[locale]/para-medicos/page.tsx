@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Panel } from "@/components/ui/panel";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { isLocale } from "@/i18n/config";
@@ -56,12 +56,12 @@ export default async function ParaMedicos({
 
           <div className="mt-16 grid gap-6 sm:grid-cols-2">
             {t.benefits.map((b) => (
-              <Card key={b.title}>
+              <Panel key={b.title}>
                 <h3 className="text-[18px] font-bold">{b.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted">
                   {b.body}
                 </p>
-              </Card>
+              </Panel>
             ))}
           </div>
 

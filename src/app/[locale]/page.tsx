@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Panel } from "@/components/ui/panel";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -84,10 +84,10 @@ export default async function Home({
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {t.problem.cards.map((c, i) => (
               <Reveal key={c.title} delay={i * 100}>
-                <Card className="h-full">
+                <Panel className="h-full">
                   <h3 className="text-[20px] font-bold">{c.title}</h3>
                   <p className="mt-3 text-[15px] leading-relaxed text-muted">{c.body}</p>
-                </Card>
+                </Panel>
               </Reveal>
             ))}
           </div>
@@ -115,7 +115,7 @@ export default async function Home({
           <div className="mt-10 grid w-full auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {t.features.items.map((item, i) => (
               <Reveal key={item.title} delay={i * 70} className="h-full">
-                <Card className="h-full text-left">
+                <Panel className="h-full text-left">
                   <div className="flex h-full items-start justify-between gap-4">
                     <div>
                       <h3 className="text-[17px] font-bold">{item.title}</h3>
@@ -123,7 +123,7 @@ export default async function Home({
                     </div>
                     <IconTile icon={item.icon} tint={item.tint} />
                   </div>
-                </Card>
+                </Panel>
               </Reveal>
             ))}
           </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Card } from "@/components/ui/Card";
+import { Panel } from "@/components/ui/panel";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { isLocale } from "@/i18n/config";
@@ -43,12 +43,12 @@ export default async function Seguranca({
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {t.commitments.map((c) => (
-              <Card key={c.title}>
+              <Panel key={c.title}>
                 <h3 className="text-[17px] font-bold">{c.title}</h3>
                 <p className="mt-3 text-[14px] leading-relaxed text-muted">
                   {c.body}
                 </p>
-              </Card>
+              </Panel>
             ))}
           </div>
 

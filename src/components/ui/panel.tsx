@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 
-export function Card({
+export function Panel({
   children,
   accent = false,
   className = "",
