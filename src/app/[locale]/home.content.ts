@@ -65,6 +65,26 @@ export const homeContent = {
       ],
       footnote: "Indicadores de meta, validados durante o piloto.",
     },
+    apart: {
+      eyebrow: "O QUE NOS DIFERENCIA",
+      title: "Não é só ler o pedido. É o processo inteiro, ponta a ponta.",
+      body: "A maioria das ferramentas para na extração do texto. A AIDEC conduz da mensagem no WhatsApp até a autorização registrada no convênio.",
+      cards: [
+        {
+          title: "Nativo no WhatsApp",
+          body: "O paciente manda uma foto do pedido no canal que já usa. Sem app, sem portal, sem treinamento — para ele e para a sua equipe.",
+        },
+        {
+          title: "Ponta a ponta com o convênio",
+          body: "Não paramos no OCR: a guia é enviada ao portal no padrão TISS e o protocolo é acompanhado até a decisão final.",
+        },
+        {
+          title: "IA com humano no circuito",
+          body: "Cada exame é associado ao código TUSS correto. Casos de baixa confiança vão para revisão humana — precisão sem automação cega.",
+        },
+      ],
+      metricsTitle: "E a eficiência que isso gera",
+    },
     features: {
       eyebrow: "SEGURANÇA E CONFORMIDADE",
       titleLead: "Dado de paciente exige",
@@ -198,6 +218,26 @@ export const homeContent = {
         { value: "Fewer denials", label: "less data-entry error, less lost revenue" },
       ],
       footnote: "Target indicators, validated during the pilot program.",
+    },
+    apart: {
+      eyebrow: "WHAT SETS US APART",
+      title: "Not just reading the request — the whole job, end to end.",
+      body: "Most tools stop at pulling out the text. AIDEC carries it from a WhatsApp message all the way to an authorization logged with the insurer.",
+      cards: [
+        {
+          title: "WhatsApp-native",
+          body: "The patient sends a photo on the channel they already use. No app, no portal, no training — for them or your team.",
+        },
+        {
+          title: "End-to-end with the insurer",
+          body: "We don't stop at OCR: the form is submitted to the portal in the TISS standard and the protocol is tracked to the final decision.",
+        },
+        {
+          title: "AI with a human in the loop",
+          body: "Every exam is matched to the right TUSS code. Low-confidence cases go to human review — accuracy without blind automation.",
+        },
+      ],
+      metricsTitle: "And the efficiency it creates",
     },
     features: {
       eyebrow: "SECURITY & COMPLIANCE",

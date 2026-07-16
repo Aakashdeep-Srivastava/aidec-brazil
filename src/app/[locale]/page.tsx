@@ -165,44 +165,64 @@ export default async function Home({
         </Container>
       </section>
 
-      {/* Numbers — dark stat band */}
-      <section className="relative overflow-hidden py-16 md:py-20 bg-navy">
+      {/* What sets us apart — differentiators + efficiency proof (light) */}
+      <section className="relative overflow-hidden py-16 md:py-20">
         <div
-          className="pointer-events-none absolute top-0 left-1/2 h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/3 rounded-full opacity-20 blur-[130px]"
+          className="pointer-events-none absolute top-0 left-1/2 h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/3 rounded-full opacity-[0.06] blur-[130px]"
           style={{ background: "radial-gradient(circle, #1565FF 0%, transparent 70%)" }}
           aria-hidden="true"
         />
-        <Container className="relative text-center flex flex-col items-center">
+        <Container className="relative flex flex-col items-center text-center">
           <Reveal>
-            <Eyebrow>{locale === "pt" ? "RESULTADOS" : "RESULTS"}</Eyebrow>
+            <Eyebrow>{t.apart.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={60}>
-            <h2 className="max-w-[560px] text-[28px] md:text-[34px] font-extrabold leading-[1.2] text-white">
-              {t.numbers.title}
+            <h2 className="max-w-[640px] text-[28px] md:text-[36px] font-extrabold leading-[1.2] tracking-[-0.5px]">
+              {t.apart.title}
             </h2>
           </Reveal>
-
-          <Reveal delay={140}>
-            <div className="mt-10 text-[64px] md:text-[92px] font-black leading-none tracking-[-2px] text-white">
-              {t.numbers.stats[0].value}
-            </div>
-            <p className="mt-3 max-w-[420px] text-[15px] leading-relaxed text-white/60">
-              {t.numbers.stats[0].label}
+          <Reveal delay={120}>
+            <p className="mt-5 max-w-[600px] text-[17px] leading-relaxed text-muted">
+              {t.apart.body}
             </p>
           </Reveal>
 
-          <div className="mt-10 grid w-full max-w-[720px] grid-cols-1 gap-8 sm:grid-cols-3">
-            {t.numbers.stats.slice(1).map((s, i) => (
-              <Reveal key={s.label} delay={220 + i * 80}>
-                <div className="border-t border-white/10 pt-6">
-                  <div className="text-[26px] font-extrabold text-white">{s.value}</div>
-                  <p className="mt-2 text-[13px] leading-relaxed text-white/55">{s.label}</p>
-                </div>
+          <div className="mt-12 grid w-full max-w-[980px] gap-6 text-left md:grid-cols-3">
+            {t.apart.cards.map((c, i) => (
+              <Reveal key={c.title} delay={160 + i * 80} className="h-full">
+                <Panel className="h-full">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent/10 text-[15px] font-extrabold text-accent">
+                    {i + 1}
+                  </span>
+                  <h3 className="mt-4 text-[18px] font-bold">{c.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{c.body}</p>
+                </Panel>
               </Reveal>
             ))}
           </div>
 
-          <p className="mt-10 text-[13px] text-white/55">{t.numbers.footnote}</p>
+          <Reveal delay={200} className="w-full">
+            <div className="mx-auto mt-16 w-full max-w-[980px] text-left">
+              <p className="text-[13px] font-bold uppercase tracking-[1.5px] text-muted">
+                {t.apart.metricsTitle}
+              </p>
+              <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4">
+                {t.numbers.stats.map((s, i) => (
+                  <div key={s.label} className="border-t border-line pt-5">
+                    <div
+                      className={`text-[30px] font-extrabold leading-none ${
+                        i === 0 ? "text-accent" : "text-navy"
+                      }`}
+                    >
+                      {s.value}
+                    </div>
+                    <p className="mt-2 text-[13px] leading-relaxed text-muted">{s.label}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-8 text-[13px] text-muted">{t.numbers.footnote}</p>
+            </div>
+          </Reveal>
         </Container>
       </section>
 
