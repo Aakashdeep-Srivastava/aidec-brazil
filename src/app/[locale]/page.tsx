@@ -251,8 +251,8 @@ export default async function Home({
       <section className="py-16 md:py-20">
         <Container className="text-center flex flex-col items-center">
           <Reveal>
-            <span className="relative h-10 w-10 overflow-hidden rounded-[10px] ring-1 ring-black/5">
-              <Image src="/logo-mark.png" alt="" fill sizes="40px" className="object-cover" />
+            <span className="relative h-12 w-12">
+              <Image src="/logo-mark.png" alt="" fill sizes="48px" className="object-contain" />
             </span>
           </Reveal>
           <Reveal delay={80}>
